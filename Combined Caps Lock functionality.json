@@ -1,0 +1,208 @@
+{
+    "description": "Combined Caps Lock functionality",
+    "manipulators": [
+        {
+            "from": {
+                "key_code": "caps_lock",
+                "modifiers": { "optional": ["any"] }
+            },
+            "parameters": { "basic.to_if_alone_timeout_milliseconds": 300 },
+            "to": [
+                {
+                    "set_variable": {
+                        "name": "caps_lock_hyper_mode",
+                        "value": 1
+                    }
+                },
+                {
+                    "set_variable": {
+                        "name": "caps_lock_pressed",
+                        "value": 1
+                    }
+                }
+            ],
+            "to_after_key_up": [
+                {
+                    "set_variable": {
+                        "name": "caps_lock_hyper_mode",
+                        "value": 0
+                    }
+                },
+                {
+                    "set_variable": {
+                        "name": "caps_lock_pressed",
+                        "value": 0
+                    }
+                }
+            ],
+            "to_if_alone": [{ "key_code": "caps_lock" }],
+            "type": "basic"
+        },
+        {
+            "conditions": [
+                {
+                    "name": "caps_lock_hyper_mode",
+                    "type": "variable_if",
+                    "value": 1
+                }
+            ],
+            "from": { "key_code": "g" },
+            "to": [{ "shell_command": "open '/Applications/GitHub Desktop.app'" }],
+            "type": "basic"
+        },
+        {
+            "conditions": [
+                {
+                    "name": "caps_lock_hyper_mode",
+                    "type": "variable_if",
+                    "value": 1
+                }
+            ],
+            "from": { "key_code": "t" },
+            "to": [{ "shell_command": "open '/Applications/ChatGPT.app'" }],
+            "type": "basic"
+        },
+        {
+            "conditions": [
+                {
+                    "name": "caps_lock_hyper_mode",
+                    "type": "variable_if",
+                    "value": 1
+                }
+            ],
+            "from": { "key_code": "c" },
+            "to": [{ "shell_command": "open '/Applications/Google Chrome.app'" }],
+            "type": "basic"
+        },
+        {
+            "conditions": [
+                {
+                    "name": "caps_lock_hyper_mode",
+                    "type": "variable_if",
+                    "value": 1
+                }
+            ],
+            "from": { "key_code": "v" },
+            "to": [{ "shell_command": "open '/Applications/Visual Studio Code.app'" }],
+            "type": "basic"
+        },
+        {
+            "conditions": [
+                {
+                    "name": "caps_lock_hyper_mode",
+                    "type": "variable_if",
+                    "value": 1
+                }
+            ],
+            "from": { "key_code": "s" },
+            "to": [{ "shell_command": "open '/Applications/Spotify.app'" }],
+            "type": "basic"
+        },
+        {
+            "conditions": [
+                {
+                    "name": "caps_lock_hyper_mode",
+                    "type": "variable_if",
+                    "value": 1
+                }
+            ],
+            "from": { "key_code": "k" },
+            "to": [{ "shell_command": "open '/Applications/KakaoTalk.app'" }],
+            "type": "basic"
+        },
+        {
+            "conditions": [
+                {
+                    "name": "caps_lock_hyper_mode",
+                    "type": "variable_if",
+                    "value": 1
+                }
+            ],
+            "from": { "key_code": "i" },
+            "to": [{ "shell_command": "open '/Applications/iTerm.app'" }],
+            "type": "basic"
+        },
+        {
+            "conditions": [
+                {
+                    "name": "caps_lock_hyper_mode",
+                    "type": "variable_if",
+                    "value": 1
+                }
+            ],
+            "from": { "key_code": "o" },
+            "to": [{ "shell_command": "open '/Applications/Obsidian.app'" }],
+            "type": "basic"
+        },
+        {
+            "conditions": [
+                {
+                    "name": "caps_lock_hyper_mode",
+                    "type": "variable_if",
+                    "value": 1
+                }
+            ],
+            "from": { "key_code": "p" },
+            "to": [{ "shell_command": "open '/Applications/Microsoft PowerPoint.app'" }],
+            "type": "basic"
+        },
+        {
+            "conditions": [
+                {
+                    "name": "caps_lock_hyper_mode",
+                    "type": "variable_if",
+                    "value": 1
+                }
+            ],
+            "from": { "key_code": "f" },
+            "to": [{ "shell_command": "open -a Finder" }],
+            "type": "basic"
+        },
+        {
+            "conditions": [
+                {
+                    "name": "caps_lock_pressed",
+                    "type": "variable_if",
+                    "value": 1
+                }
+            ],
+            "from": {
+                "key_code": "h",
+                "modifiers": {
+                    "mandatory": ["command"],
+                    "optional": ["any"]
+                }
+            },
+            "to": [
+                {
+                    "key_code": "left_arrow",
+                    "modifiers": ["option"]
+                }
+            ],
+            "type": "basic"
+        },
+        {
+            "conditions": [
+                {
+                    "name": "caps_lock_pressed",
+                    "type": "variable_if",
+                    "value": 1
+                }
+            ],
+            "from": {
+                "key_code": "l",
+                "modifiers": {
+                    "mandatory": ["command"],
+                    "optional": ["any"]
+                }
+            },
+            "to": [
+                {
+                    "key_code": "right_arrow",
+                    "modifiers": ["option"]
+                }
+            ],
+            "type": "basic"
+        }
+    ]
+}
